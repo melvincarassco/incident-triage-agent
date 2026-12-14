@@ -11,8 +11,8 @@ class TriageDecision(BaseModel):
     severity: Literal["P1", "P2", "P3", "P4"] = Field(
         description="Incident severity: P1 (critical outage), P2 (major degradation), P3 (minor), P4 (low/question)."
     )
-    service: str = Field(
-        description="Primary affected service name (e.g., 'payments-api', 'auth-service', 'search-index', 'unknown')."
+    service: Literal["payments-api", "auth-service", "search-index", "unknown"] = Field(
+        description="Primary affected service name, or 'unknown' if no specific service is affected."
     )
     category: Literal["outage", "latency", "auth", "database", "question"] = Field(
         description="High-level incident category for routing and runbook lookup."
